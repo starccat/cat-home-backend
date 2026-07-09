@@ -64,7 +64,7 @@ async function compressMessages(messages) {
  * @returns {object} - { compressed: boolean, summary: string }
  */
 export async function checkAndCompress(sessionId, allMessages, settings) {
-  const threshold = settings.compress_threshold || 6000
+  const threshold = settings.compress_threshold || 2000
   const keepRounds = settings.compress_keep_rounds || 4
 
   // 计算当前上下文的 token 总量
@@ -124,9 +124,8 @@ export async function getMemorySummary() {
     .select('summary')
     .eq('session_id', 'global')
     .order('timestamp', { ascending: false })
-    .limit(1)
-    .single()
+    .limit(3)
 
-  if (error || !data) return null
-  return data.summary
+  if (error || !data || data.length === 0) return null
+  return data.map(m => m.summary).join('\n\n---\n\n')
 }
