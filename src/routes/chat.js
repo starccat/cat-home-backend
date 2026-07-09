@@ -57,11 +57,11 @@ router.post('/', async (req, res) => {
     // 4. 获取记忆摘要（如果有的话）
     const memorySummary = await getMemorySummary()
 
-    // 5. 组装上下文（注入当前时间）
+    // 5. 组装上下文（注入当前北京时间）
     const now = new Date()
     const timeString = `现在是 ${now.toLocaleDateString('zh-CN', {
-      year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
-    })} ${now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`
+      year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Shanghai'
+    })} ${now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' })}`
 
     const systemContent = memorySummary
       ? `${settings.system_prompt}\n\n【当前时间】${timeString}\n\n【之前的对话记忆】\n${memorySummary}`
