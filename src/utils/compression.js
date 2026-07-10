@@ -35,7 +35,7 @@ async function compressMessages(messages) {
       messages: [
         {
           role: 'system',
-          content: '你是一个对话摘要助手。请将以下对话内容压缩成一段简洁的摘要。\n\n【严格规则】\n1. 只记录用户和AI实际说过的话，绝不要推断、猜测或脑补任何一方没有明确表达过的内容。\n2. 不要添加"似乎""可能""暗示"等推测性词语。\n3. 如果不确定某句话是谁说的，就不要写进摘要。\n4. 保留：关键事实、用户明确表达的偏好、重要的决定。\n5. 用第三人称书写，便于 AI 快速理解之前的对话背景。\n6. 只输出摘要内容，不要加其他说明。'
+          content: '你是一个对话摘要助手。请将以下对话内容压缩成一段简洁的摘要。\n\n【严格规则】\n1. 只记录用户和AI实际说过的话，绝不要推断、猜测或脑补任何一方没有明确表达过的内容。\n2. 不要添加"似乎""可能""暗示"等推测性词语。\n3. 如果不确定某句话是谁说的，就不要写进摘要。\n4. 保留：关键事实、用户明确表达的偏好、重要的决定。\n5. 【特别重要】必须保留用户的个人信息：名字/昵称、性别、职业、年龄、喜好、重要日期等，如果对话中出现过就一定要写进摘要。\n6. 用第三人称书写，便于 AI 快速理解之前的对话背景。\n7. 只输出摘要内容，不要加其他说明。'
         },
         {
           role: 'user',
@@ -124,7 +124,7 @@ export async function getMemorySummary() {
     .select('summary')
     .eq('session_id', 'global')
     .order('timestamp', { ascending: false })
-    .limit(3)
+    .limit(5)
 
   if (error || !data || data.length === 0) return null
   return data.map(m => m.summary).join('\n\n---\n\n')
